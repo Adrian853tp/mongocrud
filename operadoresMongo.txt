@@ -1,0 +1,27 @@
+Operadores útiles de MongoDB:
+Operadores de consulta:
+• $eq: igual a
+• $ne: no igual a
+• $gt: mayor que
+• $gte: mayor o igual que
+• $lt: menor que
+• $lte: menor o igual que
+• $in: está en el array
+• $nin: no está en el array
+Operadores de actualización:
+• $set: establece valor
+• $unset: elimina campo
+• $inc: incrementa valor
+• $push: añade a array
+• $pull: remueve de array
+• $addToSet: añade si no existe
+EJEMPLO CON OPERADORES
+// Buscar usuarios entre 18 y 65 años
+const adultos = await usuarios.find({
+ edad: { $gte: 18, $lte: 65 }
+}).toArray();
+// Actualizar incrementando edad
+await usuarios.updateOne(
+ { email: 'ana@email.com' },
+ { $inc: { edad: 1 } }
+);
